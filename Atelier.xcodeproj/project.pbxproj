@@ -1,0 +1,263 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AC0000000000000000000101 /* AtelierApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000201 /* AtelierApp.swift */; };
+		AC0000000000000000000102 /* AtelierTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000202 /* AtelierTabs.swift */; };
+		AC0000000000000000000103 /* GalleryTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000203 /* GalleryTheme.swift */; };
+		AC0000000000000000000104 /* GalleryPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000204 /* GalleryPage.swift */; };
+		AC0000000000000000000105 /* GalleryHeading.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000205 /* GalleryHeading.swift */; };
+		AC0000000000000000000106 /* GalleryNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000206 /* GalleryNotice.swift */; };
+		AC0000000000000000000107 /* DiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000207 /* DiscoveryView.swift */; };
+		AC0000000000000000000108 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000208 /* SearchView.swift */; };
+		AC0000000000000000000109 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000209 /* FavoritesView.swift */; };
+		AC000000000000000000010A /* AboutAtelierView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020A /* AboutAtelierView.swift */; };
+		AC000000000000000000010B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020B /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AC0000000000000000000201 /* AtelierApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtelierApp.swift; sourceTree = "<group>"; };
+		AC0000000000000000000202 /* AtelierTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtelierTabs.swift; sourceTree = "<group>"; };
+		AC0000000000000000000203 /* GalleryTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryTheme.swift; sourceTree = "<group>"; };
+		AC0000000000000000000204 /* GalleryPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryPage.swift; sourceTree = "<group>"; };
+		AC0000000000000000000205 /* GalleryHeading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryHeading.swift; sourceTree = "<group>"; };
+		AC0000000000000000000206 /* GalleryNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryNotice.swift; sourceTree = "<group>"; };
+		AC0000000000000000000207 /* DiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveryView.swift; sourceTree = "<group>"; };
+		AC0000000000000000000208 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		AC0000000000000000000209 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		AC000000000000000000020A /* AboutAtelierView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutAtelierView.swift; sourceTree = "<group>"; };
+		AC000000000000000000020B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AC000000000000000000020C /* Atelier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Atelier.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AC0000000000000000000402 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AC0000000000000000000301 = {
+			isa = PBXGroup;
+			children = (AC0000000000000000000302 /* Atelier */, AC0000000000000000000307 /* Products */);
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000302 /* Atelier */ = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000303 /* App */,
+				AC0000000000000000000304 /* Views */,
+				AC0000000000000000000305 /* Components */,
+				AC0000000000000000000306 /* Design */,
+				AC000000000000000000020B /* Assets.xcassets */,
+			);
+			path = Atelier;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000303 /* App */ = {
+			isa = PBXGroup;
+			children = (AC0000000000000000000201 /* AtelierApp.swift */, AC0000000000000000000202 /* AtelierTabs.swift */);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000304 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000207 /* DiscoveryView.swift */,
+				AC0000000000000000000208 /* SearchView.swift */,
+				AC0000000000000000000209 /* FavoritesView.swift */,
+				AC000000000000000000020A /* AboutAtelierView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000305 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000204 /* GalleryPage.swift */,
+				AC0000000000000000000205 /* GalleryHeading.swift */,
+				AC0000000000000000000206 /* GalleryNotice.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000306 /* Design */ = {
+			isa = PBXGroup;
+			children = (AC0000000000000000000203 /* GalleryTheme.swift */);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000307 /* Products */ = {
+			isa = PBXGroup;
+			children = (AC000000000000000000020C /* Atelier.app */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AC0000000000000000000030 /* Atelier */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC0000000000000000000602 /* Build configuration list for PBXNativeTarget "Atelier" */;
+			buildPhases = (
+				AC0000000000000000000401 /* Sources */,
+				AC0000000000000000000402 /* Frameworks */,
+				AC0000000000000000000403 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = Atelier;
+			productName = Atelier;
+			productReference = AC000000000000000000020C /* Atelier.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AC0000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					AC0000000000000000000030 = {CreatedOnToolsVersion = 15.0; };
+				};
+			};
+			buildConfigurationList = AC0000000000000000000601 /* Build configuration list for PBXProject "Atelier" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = AC0000000000000000000301;
+			productRefGroup = AC0000000000000000000307 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (AC0000000000000000000030 /* Atelier */);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC0000000000000000000403 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AC000000000000000000010B /* Assets.xcassets in Resources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AC0000000000000000000401 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC0000000000000000000101 /* AtelierApp.swift in Sources */,
+				AC0000000000000000000102 /* AtelierTabs.swift in Sources */,
+				AC0000000000000000000103 /* GalleryTheme.swift in Sources */,
+				AC0000000000000000000104 /* GalleryPage.swift in Sources */,
+				AC0000000000000000000105 /* GalleryHeading.swift in Sources */,
+				AC0000000000000000000106 /* GalleryNotice.swift in Sources */,
+				AC0000000000000000000107 /* DiscoveryView.swift in Sources */,
+				AC0000000000000000000108 /* SearchView.swift in Sources */,
+				AC0000000000000000000109 /* FavoritesView.swift in Sources */,
+				AC000000000000000000010A /* AboutAtelierView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AC0000000000000000000501 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000502 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		AC0000000000000000000503 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Atelier;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atelier.artdiscovery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000504 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Atelier;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atelier.artdiscovery;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AC0000000000000000000601 /* Build configuration list for PBXProject "Atelier" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AC0000000000000000000501 /* Debug */, AC0000000000000000000502 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC0000000000000000000602 /* Build configuration list for PBXNativeTarget "Atelier" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AC0000000000000000000503 /* Debug */, AC0000000000000000000504 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AC0000000000000000000001 /* Project object */;
+}
