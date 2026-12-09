@@ -3,7 +3,7 @@ import SwiftUI
 struct DiscoveryView: View {
     private enum LoadState {
         case loading
-        case loaded([Artwork])
+        case loaded(dailyArtwork: Artwork, otherArtworks: [Artwork])
         case failed(String)
     }
 
@@ -13,7 +13,8 @@ struct DiscoveryView: View {
     @State private var date = Date.now
 
     private let museum = MetMuseumService()
-    private let artworkIDs = [436535, 435882, 45434, 436121]
+    private let featuredArtworkIDs = [436535, 435882, 45434, 436121]
+    private let dailySelectionKey = "atelier.dailyArtwork"
 
     var body: some View {
         GalleryPage {
@@ -22,8 +23,8 @@ struct DiscoveryView: View {
             switch state {
             case .loading:
                 ProgressView("Loading artwork from The Met…")
-            case let .loaded(artworks):
-                gallery(artworks)
+            case let .loaded(dailyArtwork, otherArtworks):
+                gallery(dailyArtwork, otherArtworks: otherArtworks)
             case let .failed(message):
                 VStack(alignment: .leading, spacing: 8) {
                     Text(message)
@@ -56,36 +57,56 @@ struct DiscoveryView: View {
         .toolbar(.hidden, for: .navigationBar)
         // Refresh the selection at midnight and after returning from the background.
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            date = .now
+            refreshDay()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { date = .now }
+            if phase == .active { refreshDay() }
         }
         .task(id: loadAttempt) {
             await loadArtworks()
         }
     }
 
+    private func refreshDay() {
+        let now = Date.now
+        guard !Calendar.current.isDate(date, inSameDayAs: now) else { return }
+        date = now
+        state = .loading
+        loadAttempt += 1
+    }
+
     private func loadArtworks() async {
         guard !Task.isCancelled, case .loading = state else { return }
 
         do {
-            let artworks = try await museum.artworks(ids: artworkIDs)
+            let dailyArtwork = try await dailyArtwork(for: date)
+            let otherIDs = featuredArtworkIDs.filter { $0 != dailyArtwork.id }.prefix(3)
+            let otherArtworks = try await museum.artworks(ids: Array(otherIDs))
             guard !Task.isCancelled else { return }
-            state = .loaded(artworks)
+            state = .loaded(dailyArtwork: dailyArtwork, otherArtworks: otherArtworks)
         } catch {
             guard !Task.isCancelled else { return }
             state = .failed(MetMuseumError.message(for: error))
         }
     }
 
-    private func gallery(_ artworks: [Artwork]) -> some View {
-        // Count calendar days so a restart on the same day selects the same ID.
-        let day = Calendar.current.ordinality(of: .day, in: .era, for: date) ?? 0
-        let dailyArtworkID = artworkIDs[day % artworkIDs.count]
-        let otherArtworks = artworks.filter { $0.id != dailyArtworkID }
+    private func dailyArtwork(for date: Date) async throws -> Artwork {
+        let defaults = UserDefaults.standard
+        let selection = defaults.dictionary(forKey: dailySelectionKey)
+        let previousID = selection?["id"] as? Int
+        if let savedDate = selection?["date"] as? Date, let previousID,
+           Calendar.current.isDate(savedDate, inSameDayAs: date) {
+            return try await museum.artwork(id: previousID)
+        }
 
-        return VStack(alignment: .leading, spacing: 24) {
+        let artwork = try await museum.randomPainting(excluding: previousID)
+        try Task.checkCancellation()
+        defaults.set(["date": date, "id": artwork.id], forKey: dailySelectionKey)
+        return artwork
+    }
+
+    private func gallery(_ artwork: Artwork, otherArtworks: [Artwork]) -> some View {
+        VStack(alignment: .leading, spacing: 24) {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Artwork of the Day")
                     .font(.caption.weight(.semibold))
@@ -94,28 +115,23 @@ struct DiscoveryView: View {
                     .foregroundStyle(GalleryTheme.accent)
                     .accessibilityAddTraits(.isHeader)
 
-                if let artwork = artworks.first(where: { $0.id == dailyArtworkID }) {
-                    NavigationLink {
-                        ArtworkDetailView(artwork: artwork)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 8) {
-                            ArtworkImage(artwork: artwork)
-                            Text(artwork.title ?? "Title unavailable")
-                                .font(GalleryTheme.editorial(.title))
-                                .lineLimit(3)
-                            if let artist = artwork.artistName {
-                                Text(artist)
-                                    .font(.subheadline)
-                                    .foregroundStyle(GalleryTheme.mutedInk)
-                            }
+                NavigationLink {
+                    ArtworkDetailView(artwork: artwork)
+                } label: {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ArtworkImage(artwork: artwork)
+                        Text(artwork.title ?? "Title unavailable")
+                            .font(GalleryTheme.editorial(.title))
+                            .lineLimit(3)
+                        if let artist = artwork.artistName {
+                            Text(artist)
+                                .font(.subheadline)
+                                .foregroundStyle(GalleryTheme.mutedInk)
                         }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("dailyArtwork")
-                } else {
-                    Text("Today’s artwork is currently unavailable.")
-                        .foregroundStyle(GalleryTheme.mutedInk)
                 }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("dailyArtwork")
             }
 
             if !otherArtworks.isEmpty {

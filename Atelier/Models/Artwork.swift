@@ -8,6 +8,7 @@ struct Artwork: Decodable, Identifiable, Sendable {
     let medium: String?
     let collection: String?
     let imageURL: URL?
+    let isPainting: Bool
 
     private enum CodingKeys: String, CodingKey {
         case id = "objectID"
@@ -19,6 +20,7 @@ struct Artwork: Decodable, Identifiable, Sendable {
         case isPublicDomain
         case primaryImageSmall
         case primaryImage
+        case classification
     }
 
     init(from decoder: Decoder) throws {
@@ -46,6 +48,7 @@ struct Artwork: Decodable, Identifiable, Sendable {
         date = try text(.date)
         medium = try text(.medium)
         collection = try text(.collection)
+        isPainting = try text(.classification) == "Paintings"
 
         // Use remote images only when the Met explicitly marks the work as public domain.
         let isPublicDomain = try fields.decodeIfPresent(Bool.self, forKey: .isPublicDomain) ?? false

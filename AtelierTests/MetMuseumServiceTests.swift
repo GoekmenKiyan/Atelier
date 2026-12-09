@@ -103,4 +103,64 @@ final class MetMuseumServiceTests: XCTestCase {
         let response = try XCTUnwrap(HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil))
         return (Data(json.utf8), response)
     }
+
+    func testDailyPaintingSearchExcludesPreviouslySelectedID() async throws {
+        let service = MetMuseumService { request in
+            let url = try XCTUnwrap(request.url)
+            if url.lastPathComponent == "search" {
+                XCTAssertEqual(url.path, "/public/collection/v1.1/search")
+                XCTAssertEqual(url.query, "departmentId=11&hasImages=true&limit=500")
+                return try Self.response(url: url, status: 200, json: #"{"objectIDs":[1,2]}"#)
+            }
+            XCTAssertEqual(url.lastPathComponent, "2")
+            return try Self.response(url: url, status: 200, json: """
+            {
+              "objectID": 2,
+              "classification": "Paintings",
+              "isPublicDomain": true,
+              "primaryImageSmall": "https://images.metmuseum.org/file.jpg"
+            }
+            """)
+        }
+
+        let painting = try await service.randomPainting(excluding: 1)
+        XCTAssertEqual(painting.id, 2)
+    }
+
+    func testDailyPaintingSkipsNonPaintingsAndRestrictedImages() async throws {
+        let service = MetMuseumService { request in
+            let url = try XCTUnwrap(request.url)
+            switch url.lastPathComponent {
+            case "search":
+                return try Self.response(url: url, status: 200, json: #"{"objectIDs":[1,2,3]}"#)
+            case "1":
+                return try Self.response(url: url, status: 200, json: """
+                {
+                  "objectID": 1,
+                  "classification": "Frames",
+                  "isPublicDomain": true,
+                  "primaryImageSmall": "https://images.metmuseum.org/frame.jpg"
+                }
+                """)
+            case "2":
+                return try Self.response(url: url, status: 200, json: """
+                {
+                  "objectID": 2,
+                  "classification": "Paintings",
+                  "isPublicDomain": false,
+                  "primaryImageSmall": "https://images.metmuseum.org/painting.jpg"
+                }
+                """)
+            default:
+                return try Self.response(url: url, status: 404, json: "Missing object")
+            }
+        }
+
+        do {
+            _ = try await service.randomPainting(excluding: nil)
+            XCTFail("Expected no eligible painting.")
+        } catch let error as MetMuseumError {
+            XCTAssertEqual(error, .noDailyPainting)
+        }
+    }
 }

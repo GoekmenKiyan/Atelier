@@ -73,6 +73,27 @@ struct MetMuseumService: Sendable {
 
         return data
     }
+
+    func randomPainting(excluding previousID: Int?) async throws -> Artwork {
+        // Department 11 is European Paintings. The search sends only IDs.
+        let url = URL(string: "https://collectionapi.metmuseum.org/public/collection/v1.1/search?departmentId=11&hasImages=true&limit=500")!
+        let data = try await data(from: url)
+        let result = try JSONDecoder().decode(SearchResult.self, from: data)
+        let candidateIDs = (result.objectIDs ?? []).filter { $0 != previousID }.shuffled()
+
+        // Stop at the first eligible painting and cap the number of detail requests.
+        for id in candidateIDs.prefix(12) {
+            try Task.checkCancellation()
+            do {
+                let artwork = try await artwork(id: id)
+                if artwork.isPainting && artwork.imageURL != nil { return artwork }
+            } catch MetMuseumError.httpStatus(404) {
+                continue
+            }
+        }
+
+        throw MetMuseumError.noDailyPainting
+    }
 }
 
 enum MetMuseumError: Error, Equatable {
@@ -80,11 +101,14 @@ enum MetMuseumError: Error, Equatable {
     case invalidResponse
     case httpStatus(Int)
     case unexpectedArtwork
+    case noDailyPainting
 
     static func message(for error: Error) -> String {
         switch error {
         case MetMuseumError.httpStatus(404):
             "The artwork record is currently unavailable."
+        case MetMuseumError.noDailyPainting:
+            "Today’s artwork is currently unavailable."
         case MetMuseumError.httpStatus(429):
             "The Met is receiving too many requests. Try again shortly."
         case URLError.notConnectedToInternet, URLError.networkConnectionLost:
