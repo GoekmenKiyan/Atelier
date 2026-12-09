@@ -4,6 +4,7 @@ struct MetMuseumService: Sendable {
     private let objectsURL = URL(string: "https://collectionapi.metmuseum.org/public/collection/v1/objects")!
     private let loadData: @Sendable (URLRequest) async throws -> (Data, URLResponse)
 
+    // Tests can supply a response here without calling the live API.
     init(loadData: @escaping @Sendable (URLRequest) async throws -> (Data, URLResponse) = {
         try await URLSession.shared.data(for: $0)
     }) {
@@ -12,6 +13,53 @@ struct MetMuseumService: Sendable {
 
     func artwork(id: Int) async throws -> Artwork {
         let url = objectsURL.appendingPathComponent(String(id))
+        let data = try await data(from: url)
+        let artwork = try JSONDecoder().decode(Artwork.self, from: data)
+        guard artwork.id == id else {
+            throw MetMuseumError.unexpectedArtwork
+        }
+        return artwork
+    }
+
+    func artworks(ids: [Int]) async throws -> [Artwork] {
+        var artworks: [Artwork] = []
+        // Load one record at a time and preserve the order from the ID list.
+        for id in ids {
+            try Task.checkCancellation()
+            do {
+                artworks.append(try await artwork(id: id))
+            } catch MetMuseumError.httpStatus(404) {
+                continue
+            }
+        }
+        return artworks
+    }
+
+    func search(query: String) async throws -> [Artwork] {
+        let limit = 6
+        var components = URLComponents(string: "https://collectionapi.metmuseum.org/public/collection/v1.1/search")!
+        components.queryItems = [
+            URLQueryItem(name: "q", value: query),
+            URLQueryItem(name: "hasImages", value: "true"),
+            URLQueryItem(name: "offset", value: "0"),
+            URLQueryItem(name: "limit", value: String(limit))
+        ]
+        // The server can read an unescaped plus sign as a space.
+        components.percentEncodedQuery = components.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        guard let url = components.url else { throw MetMuseumError.invalidRequest }
+
+        let data = try await data(from: url)
+        let result = try JSONDecoder().decode(SearchResult.self, from: data)
+        let matchingIDs = result.objectIDs ?? []
+        let firstIDs = Array(matchingIDs.prefix(limit))
+        return try await artworks(ids: firstIDs)
+    }
+
+    private struct SearchResult: Decodable {
+        let objectIDs: [Int]?
+    }
+
+    private func data(from url: URL) async throws -> Data {
         var request = URLRequest(url: url, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
 
@@ -23,16 +71,26 @@ struct MetMuseumService: Sendable {
             throw MetMuseumError.httpStatus(httpResponse.statusCode)
         }
 
-        let artwork = try JSONDecoder().decode(Artwork.self, from: data)
-        guard artwork.id == id else {
-            throw MetMuseumError.unexpectedArtwork
-        }
-        return artwork
+        return data
     }
 }
 
 enum MetMuseumError: Error, Equatable {
+    case invalidRequest
     case invalidResponse
     case httpStatus(Int)
     case unexpectedArtwork
+
+    static func message(for error: Error) -> String {
+        switch error {
+        case MetMuseumError.httpStatus(404):
+            "The artwork record is currently unavailable."
+        case MetMuseumError.httpStatus(429):
+            "The Met is receiving too many requests. Try again shortly."
+        case URLError.notConnectedToInternet, URLError.networkConnectionLost:
+            "Check your internet connection and try again."
+        default:
+            "The Met’s collection data couldn’t be loaded. Please try again."
+        }
+    }
 }

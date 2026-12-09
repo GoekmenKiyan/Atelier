@@ -6,7 +6,6 @@ enum GalleryTheme {
     static let ink = Color("Ink")
     static let mutedInk = Color("MutedInk")
     static let accent = Color("AccentColor")
-    static let rule = Color("Rule")
 
     static let pageInset: CGFloat = 24
     static let cornerRadius: CGFloat = 20
