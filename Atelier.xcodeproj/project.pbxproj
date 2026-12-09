@@ -17,7 +17,22 @@
 		AC0000000000000000000109 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000209 /* FavoritesView.swift */; };
 		AC000000000000000000010A /* AboutAtelierView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020A /* AboutAtelierView.swift */; };
 		AC000000000000000000010B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020B /* Assets.xcassets */; };
+		AC000000000000000000010D /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020D /* Artwork.swift */; };
+		AC000000000000000000010E /* MetMuseumService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020E /* MetMuseumService.swift */; };
+		AC000000000000000000010F /* DiscoveryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC000000000000000000020F /* DiscoveryViewModel.swift */; };
+		AC0000000000000000000110 /* ArtworkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000210 /* ArtworkTests.swift */; };
+		AC0000000000000000000111 /* MetMuseumServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC0000000000000000000211 /* MetMuseumServiceTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AC0000000000000000000701 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AC0000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AC0000000000000000000030;
+			remoteInfo = Atelier;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		AC0000000000000000000201 /* AtelierApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtelierApp.swift; sourceTree = "<group>"; };
@@ -32,6 +47,12 @@
 		AC000000000000000000020A /* AboutAtelierView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutAtelierView.swift; sourceTree = "<group>"; };
 		AC000000000000000000020B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AC000000000000000000020C /* Atelier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Atelier.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC000000000000000000020D /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+		AC000000000000000000020E /* MetMuseumService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetMuseumService.swift; sourceTree = "<group>"; };
+		AC000000000000000000020F /* DiscoveryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveryViewModel.swift; sourceTree = "<group>"; };
+		AC0000000000000000000210 /* ArtworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkTests.swift; sourceTree = "<group>"; };
+		AC0000000000000000000211 /* MetMuseumServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetMuseumServiceTests.swift; sourceTree = "<group>"; };
+		AC0000000000000000000212 /* AtelierTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AtelierTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -46,7 +67,7 @@
 /* Begin PBXGroup section */
 		AC0000000000000000000301 = {
 			isa = PBXGroup;
-			children = (AC0000000000000000000302 /* Atelier */, AC0000000000000000000307 /* Products */);
+			children = (AC0000000000000000000302 /* Atelier */, AC000000000000000000030B /* AtelierTests */, AC0000000000000000000307 /* Products */);
 			sourceTree = "<group>";
 		};
 		AC0000000000000000000302 /* Atelier */ = {
@@ -54,6 +75,9 @@
 			children = (
 				AC0000000000000000000303 /* App */,
 				AC0000000000000000000304 /* Views */,
+				AC000000000000000000030A /* ViewModels */,
+				AC0000000000000000000308 /* Models */,
+				AC0000000000000000000309 /* Services */,
 				AC0000000000000000000305 /* Components */,
 				AC0000000000000000000306 /* Design */,
 				AC000000000000000000020B /* Assets.xcassets */,
@@ -96,8 +120,32 @@
 		};
 		AC0000000000000000000307 /* Products */ = {
 			isa = PBXGroup;
-			children = (AC000000000000000000020C /* Atelier.app */);
+			children = (AC000000000000000000020C /* Atelier.app */, AC0000000000000000000212 /* AtelierTests.xctest */);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000308 /* Models */ = {
+			isa = PBXGroup;
+			children = (AC000000000000000000020D /* Artwork.swift */);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000309 /* Services */ = {
+			isa = PBXGroup;
+			children = (AC000000000000000000020E /* MetMuseumService.swift */);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AC000000000000000000030A /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (AC000000000000000000020F /* DiscoveryViewModel.swift */);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		AC000000000000000000030B /* AtelierTests */ = {
+			isa = PBXGroup;
+			children = (AC0000000000000000000210 /* ArtworkTests.swift */, AC0000000000000000000211 /* MetMuseumServiceTests.swift */);
+			path = AtelierTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -118,6 +166,17 @@
 			productReference = AC000000000000000000020C /* Atelier.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AC0000000000000000000031 /* AtelierTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC0000000000000000000603 /* Build configuration list for PBXNativeTarget "AtelierTests" */;
+			buildPhases = (AC0000000000000000000404 /* Sources */);
+			buildRules = ();
+			dependencies = (AC0000000000000000000702 /* PBXTargetDependency */);
+			name = AtelierTests;
+			productName = AtelierTests;
+			productReference = AC0000000000000000000212 /* AtelierTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -129,6 +188,7 @@
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
 					AC0000000000000000000030 = {CreatedOnToolsVersion = 15.0; };
+					AC0000000000000000000031 = {CreatedOnToolsVersion = 26.6; TestTargetID = AC0000000000000000000030; };
 				};
 			};
 			buildConfigurationList = AC0000000000000000000601 /* Build configuration list for PBXProject "Atelier" */;
@@ -140,7 +200,7 @@
 			productRefGroup = AC0000000000000000000307 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (AC0000000000000000000030 /* Atelier */);
+			targets = (AC0000000000000000000030 /* Atelier */, AC0000000000000000000031 /* AtelierTests */);
 		};
 /* End PBXProject section */
 
@@ -168,10 +228,27 @@
 				AC0000000000000000000108 /* SearchView.swift in Sources */,
 				AC0000000000000000000109 /* FavoritesView.swift in Sources */,
 				AC000000000000000000010A /* AboutAtelierView.swift in Sources */,
+				AC000000000000000000010D /* Artwork.swift in Sources */,
+				AC000000000000000000010E /* MetMuseumService.swift in Sources */,
+				AC000000000000000000010F /* DiscoveryViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AC0000000000000000000404 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (AC0000000000000000000110 /* ArtworkTests.swift in Sources */, AC0000000000000000000111 /* MetMuseumServiceTests.swift in Sources */);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AC0000000000000000000702 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AC0000000000000000000030 /* Atelier */;
+			targetProxy = AC0000000000000000000701 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		AC0000000000000000000501 /* Debug */ = {
@@ -242,6 +319,34 @@
 			};
 			name = Release;
 		};
+		AC0000000000000000000505 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atelier.artdiscovery.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Atelier.app/Atelier";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000506 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.atelier.artdiscovery.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Atelier.app/Atelier";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -254,6 +359,12 @@
 		AC0000000000000000000602 /* Build configuration list for PBXNativeTarget "Atelier" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (AC0000000000000000000503 /* Debug */, AC0000000000000000000504 /* Release */);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC0000000000000000000603 /* Build configuration list for PBXNativeTarget "AtelierTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (AC0000000000000000000505 /* Debug */, AC0000000000000000000506 /* Release */);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
